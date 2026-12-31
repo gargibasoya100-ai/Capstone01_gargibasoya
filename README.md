@@ -50,7 +50,7 @@ In \<=10.0 min ; We are considering the deliveries done under the 10 min itself 
 While \<10.0 min consider deliveries only done under 10 mins while excluding the once done exactly at 10 .
  ## A3 : Baseline in SQL -> sql/A3.Baseline_in_SQL.sql
  ## A4 : Stakeholders ->
-        # Stakeholders Tracker
+# Stakeholders Tracker
 
 # Interest vs Influence Grid
 
@@ -70,20 +70,29 @@ While \<10.0 min consider deliveries only done under 10 mins while excluding the
 # B1 : By time of day, SQL -> SQL/B1_BY_time_of_day.sql , Compliance is highest during Miday at 89.9402% and lowest during Evening at 68.1102%.
 # B2 : By dark-store cluster, SQL -> SQL/B2_BY_dark_store_cluster.sql 
 # B3 : By category , pandas -> analysis.py 
-**Survives** : Outside evenings both categories survives well. 
-**Weakness**: Category 'Fruits & Vegetables' in Mumbai survives and in evening both remains weakness .
+
+#**Survives** : Outside evenings both categories survives well. 
+
+#**Weakness**: Category 'Fruits & Vegetables' in Mumbai survives and in evening both remains weakness .
 # B4 : Top 3 bottleneck pattern -> 
  | Rank | Family | Segment | Orders | Compliance (%) | Excess Late Orders |
 |---:|---|---|---:|---:|---:|
 | 1 | Day-part | Evening | 7,620 | 71.17% | 997.27 |
 | 2 | Cluster | Whitefield | 2,544 | 75.12% | 232.46 |
 | 3 | City × Category | Mumbai × Fruits & Vegetables | 2,035 | 75.18% | 184.60 |
-**Day-part** : Most SLAs are being missed in the evening causing a compliance drop to 71.17%.
-**Hypothesis** : Misses must be because of the unmeasured factors ( such as distance , bucket-size , packing time).
-**Cluster** : Whitefield dropping compliance to 75.12% .
-**Hypothesis **: Misses must be due to the longer distance .
-**City × Category** : In Mumbai , specifically category of Fruits & Vegetables drops to 75.18%. 
-**Hypothesis** : Misses must be due to the category item shortages or bucket -size.
+
+#**Day-part** : Most SLAs are being missed in the evening causing a compliance drop to 71.17%.
+
+#**Hypothesis** : Misses must be because of the unmeasured factors ( such as distance , bucket-size , packing time).
+
+#**Cluster** : Whitefield dropping compliance to 75.12% .
+
+#**Hypothesis **: Misses must be due to the longer distance .
+
+#**City × Category** : In Mumbai , specifically category of Fruits & Vegetables drops to 75.18%. 
+
+#**Hypothesis** : Misses must be due to the category item shortages or bucket -size.
+
 # B5 : Evidence check ->
 ## Part C : Dashboard Specification 
 # C1 : Five worksheets -> dashboard_spec.md
@@ -94,16 +103,19 @@ While \<10.0 min consider deliveries only done under 10 mins while excluding the
 Task: write a python code for the first inspect audit of csv file named orders_raw (no cleaning).
 Context : I am currently in google colab , here this is the sample 5 rows 
 
-:|index|order\_id|customer\_id|store\_id|city|order\_ts|category|items|order\_value\_inr|distance\_km|delivery\_minutes|status|
+|index|order_id|customer_id|store_id|city|order_ts|category|items|order_value_inr|distance_km|delivery_minutes|status|
 |---|---|---|---|---|---|---|---|---|---|---|---|
-|0|QC109776|C1415|S07|Mumbai |2026-11-15 21:44:11|Fruits & Vegetables|5|200|1\.53|11\.9|delivered|
-|1|QC104056|C3278|S16|Bengaluru|2026-11-07 16:34:52|Fruits & Vegetables|9|690|1\.68|8\.2|delivered|
-|2|QC112240|C2507|S02|Mumbai|2026-11-18 23:30:36|Ice Cream & Frozen|7|605|1\.38|4\.2|delivered|
-|3|QC102121|C2437|S06|Mumbai |2026-11-05 08:58:40|Fruits & Vegetables|7|675|0\.98|6\.3|delivered|
-|4|QC109577|C2650|S03|Mumbai |2026-11-15 09:45:42|Snacks & Beverages|4|345|0\.54|6\.6|delivered| 
+|0|QC109776|C1415|S07|Mumbai |2026-11-15 21:44:11|Fruits & Vegetables|5|200|1.53|11.9|delivered|
+|1|QC104056|C3278|S16|Bengaluru|2026-11-07 16:34:52|Fruits & Vegetables|9|690|1.68|8.2|delivered|
+|2|QC112240|C2507|S02|Mumbai|2026-11-18 23:30:36|Ice Cream & Frozen|7|605|1.38|4.2|delivered|
+|3|QC102121|C2437|S06|Mumbai |2026-11-05 08:58:40|Fruits & Vegetables|7|675|0.98|6.3|delivered|
+|4|QC109577|C2650|S03|Mumbai |2026-11-15 09:45:42|Snacks & Beverages|4|345|0.54|6.6|delivered|
+
 -read if there is duplicates
-- read if there is different text for anyb column
+- read if there is different text or mispelled for any column.
+  
 constraints :use only the listed columns; compute everything with code; list assumptions instead of guessing; say when a number cannot be computed
+
 Format : rows, columns, date range; column profile; quality issues; three headline numbers with the code used; questions for the data owner .
 # D2 :Audit a draft : 
 | Quoted claim | Correct statement / figure | Proof code | Error type |
