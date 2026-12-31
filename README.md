@@ -48,7 +48,7 @@ KPI definition
 In \<=10.0 min ; We are considering the deliveries done under the 10 min itself and at exact at 10 min itself , which in precise we mean delivery is done under SLA window.
 
 While \<10.0 min consider deliveries only done under 10 mins while excluding the once done exactly at 10 .
- ## A3 : Baseline in SQL -> SQL
+ ## A3 : Baseline in SQL -> sql/A3.Baseline_in_SQL.sql
  ## A4 : Stakeholders ->
         # Stakeholders Tracker
 
@@ -67,8 +67,8 @@ While \<10.0 min consider deliveries only done under 10 mins while excluding the
 
 # Regional operation director needs to review the weekly store-level delay compliances so that he can intervene early to keep regional delivery SLAs and margins on target.
 ## Part B : Segment and Diagnose 
-# B1 : By time of day, SQL -> SQL , Compliance is highest during Miday at 89.9402% and lowest during Evening at 68.1102%.
-# B2 : By dark-store cluster, SQL -> SQL 
+# B1 : By time of day, SQL -> SQL/B1_BY_time_of_day.sql , Compliance is highest during Miday at 89.9402% and lowest during Evening at 68.1102%.
+# B2 : By dark-store cluster, SQL/B2_BY_dark_store_cluster.sql -> SQL 
 # B3 : By category , pandas ->
 # B4 : Top 3 bottleneck pattern ->
 # B5 : Evidence check ->
