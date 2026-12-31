@@ -69,8 +69,21 @@ While \<10.0 min consider deliveries only done under 10 mins while excluding the
 ## Part B : Segment and Diagnose 
 # B1 : By time of day, SQL -> SQL/B1_BY_time_of_day.sql , Compliance is highest during Miday at 89.9402% and lowest during Evening at 68.1102%.
 # B2 : By dark-store cluster, SQL -> SQL/B2_BY_dark_store_cluster.sql 
-# B3 : By category , pandas ->
-# B4 : Top 3 bottleneck pattern ->
+# B3 : By category , pandas -> analysis.py 
+**Survives** : Outside evenings both categories survives well. 
+**Weakness**: Category 'Fruits & Vegetables' in Mumbai survives and in evening both remains weakness .
+# B4 : Top 3 bottleneck pattern -> 
+ | Rank | Family | Segment | Orders | Compliance (%) | Excess Late Orders |
+|---:|---|---|---:|---:|---:|
+| 1 | Day-part | Evening | 7,620 | 71.17% | 997.27 |
+| 2 | Cluster | Whitefield | 2,544 | 75.12% | 232.46 |
+| 3 | City × Category | Mumbai × Fruits & Vegetables | 2,035 | 75.18% | 184.60 |
+**Day-part** : Most SLAs are being missed in the evening causing a compliance drop to 71.17%.
+**Hypothesis** : Misses must be because of the unmeasured factors ( such as distance , bucket-size , packing time).
+**Cluster** : Whitefield dropping compliance to 75.12% .
+**Hypothesis **: Misses must be due to the longer distance .
+**City × Category** : In Mumbai , specifically category of Fruits & Vegetables drops to 75.18%. 
+**Hypothesis** : Misses must be due to the category item shortages or bucket -size.
 # B5 : Evidence check ->
 ## Part C : Dashboard Specification 
 # C1 : Five worksheets -> dashboard_spec.md
