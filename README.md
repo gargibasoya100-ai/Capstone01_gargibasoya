@@ -141,5 +141,8 @@ Format : rows, columns, date range; column profile; quality issues; three headli
 
  # D3 Reuseable pipeline : pipeline.py
  
+ ## Part E : Decision , Explainer , Extension and Quality
+ # E1 : Deision memo
+ 
  
   
