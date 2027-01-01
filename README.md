@@ -142,7 +142,44 @@ Format : rows, columns, date range; column profile; quality issues; three headli
  # D3 Reuseable pipeline : pipeline.py
  
  ## Part E : Decision , Explainer , Extension and Quality
- # E1 : Deision memo
+ # E1 : Decision memo ->
  
+For: Operations Director·
+**From:**Analytic team · **Data:**order_raw.csv
+
+## Decision Required
+Approve a targeted SLA-recovery window - focused on daily batch monitoring,which should be done by category/day-part audits , and cluster-level triage and authorize refresh of the SQL/pandas pipeline to have a better overview to lock the staffing changes.
+
+## What we found
+Overall SLA compliance is 81.534% , lacking back by 8.466 percentage points to meet our target benchmark of 90.0% SLA . Three patterns stand out across the diagnostic.
+- Weekly **fluctuation:**compliance fell across the whole month weekly from 82.85%, 81.21%, 79.17%, 78.36% from week first to fourth while having target as 90.0% SLA target (Cause Unknown).
+- Day-part performance dip : While most intervals sit near 88%-90.45% , performance drip during the evening part compliance as 69.31%,67.79% and 66.94% against the 90.0% SLA target .
+- Category & cluster skew : Fruits & Vegetables stands at 77.47% against the 90.0% SLA target 
+
+## Evidence
+| Pattern | Observed Numbers | Benchmark |
+| :--- | :--- | :--- |
+| Weekly SLA trend | 82.85% -> 81.21% -> 79.17% -> 78.36% | 90.0% SLA target |
+| Day-part SLA trough | 69.31%, 67.79%, 66.94% lows (vs. 88.08%–90.45% range) | 90.0% SLA target |
+| Category & cluster view | Fruits & Vegetables at 77.47%; overall KPI 81.534% | 90.0% SLA target |
+
+## Recommendation
+- Audit the workflow : the 66.94% -69.31% window and fruits& vegetables handling in dark-stores .Owner: dark-store manager
+- Rerunning of the pipeline.py for having numerical indifference to have clear insight of the situation .Owner : Data Analytics lead
+
+## Next steps
+- Maintain daily refresh rather than real-time streaming and having understand the internal causes for delay of the deliveries in clusters and by categories.
+
+## Limits
+.-The data doesn’t shows exact order count by evening , compliances and per-cluster SLA rates from the csv order_raw are not verified.
+
+# E2 EXplainer :
+## For Dark-store Managers
+# "84% compliance"
+ As we have overall compliance of 84% means out of 100 orders 84 orders are under SLA window and means simple hit -rate for our promise : it tells us how often customers got what we promised , not how fast the quickest rider/driver was . 
+# Why an average under 8 minutes does not answer the promise
+ An average treats fast and slow orders as if they cancel out , they cancel outs the extreme vaues like delivery minutes greater than 10 as well , which is considered as late order.
+ # What a 95% interval tells you:
+ It is not a goal to hit 95 of 100 orders. It is a realistic range around our current compliance rate based on the orders we have sampled—so if the whole band stays below our target, the miss is real rather than luck.
  
   
