@@ -181,5 +181,25 @@ Overall SLA compliance is 81.534% , lacking back by 8.466 percentage points to m
  An average treats fast and slow orders as if they cancel out , they cancel outs the extreme vaues like delivery minutes greater than 10 as well , which is considered as late order.
  # What a 95% interval tells you:
  It is not a goal to hit 95 of 100 orders. It is a realistic range around our current compliance rate based on the orders we have sampled—so if the whole band stays below our target, the miss is real rather than luck.
+ # E3 Extension:  (X1 , distance ) -> SQL/x1_distance.sql
+ # E4 AI -use log:
+ ## E4: AI-Use Log
+
+
+
+| Tool | Task | Prompt Summary | What It Got Wrong | What You Changed |
+| :--- | :--- | :--- | :--- | :--- |
+| Chat gpt| D1 First-read prompt | prompt for making function for first read |Initially used any columns | gave the sample table of five rows |
+|Chat Gpt| D3 Reusable pipeline |prompt for making function for data cleaning, check , summarize   | Initially had problem in city cleaning , and in computing compliances  | Kept only verified text for city , gave it SLA window to compute compliance |
+| Gemini | E1 Decision Memo | Draft and review E1 memo under 400 words | Initially included unverified wording/placeholder owners and missed formatting rules | Kept only verified numbers, matched weekly trend to Tableau (`82.85%` -> `78.36%`), added `Owner` and `Due Date` |
+| Gemini | E2 Manager Explainer | Explain 84% compliance, <8 min average, and 95% interval in plain English | Needed tighter wording and clarity that a 95% interval is not a 95% target | Rewrote in my own words under 200 words and corrected the 95% interval explanation |
+| Gemini | E3 Extension (X1) | Write SQL `CASE WHEN` syntax for `distance_km` buckets | Used a generic cluster name placeholder before verification | Verified actual table/cluster names locally and pasted real SQLite outputs |
+
+### Validation Note
+- **Sources:** `order_raw.csv`, `pipeline.py` outputs, SQLite query outputs, and the published Tableau Public dashboard (`blinkit_sla_diagnostic`).
+- **AI Usage:** Used Gemini & Chat Gpt to structure Markdown deliverables, check SQL `CASE WHEN` syntax.
+- **Manual Checks:** Verified weekly SLA values (`82.85%` to `78.36%`), overall SLA (`81.534%`), day-part dips (`66.94%–69.31%`), and `Fruits & Vegetables` (`77.47%`) directly against Tableau and local runs.
+- **Changes Made:** Corrected in between prompt in D1, D3 by giving the lacking information , E1 weekly numbers, fixed the E2 95% interval definition,  and added text-only and converting text into .md deliverables to `README.md`.
+
  
   
