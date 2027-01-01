@@ -1,10 +1,13 @@
 # Capstone1_Blinkit_gargibasoya
-**##Part A** : Clean Data and the Baseline
+
+**Part A : Clean Data and the Baseline**
+
 ## A1 : Clean the data -> clean.py
+
 ## A2 : KPI card->
 # SLA Compliance for regional operations review
 
-# **KPI : SLA Compliance **
+# KPI : SLA Compliance 
 
 *Space: Sales Analytics*
 
@@ -15,7 +18,7 @@
 | **Requested by** | Operation Director |
 | **Labels** | kpi , calculation table |
 
-## Business need
+# Business need
 
 The Operation Director needs to see Mumbai’s and Bangaluru’s orders failing to be delivered within 10 minutes  so that he can know which dark store is causing the misses .
 
@@ -43,7 +46,7 @@ KPI definition
 | **\<=10.0** | Delivered Orders\<= 10.0 min / Total Delivered | 16659/19772 | 84.25% |
 | **\<10.0** | Delivered Orders\<10.0 min / Total Delivered | 16486/19772 | 83.38 |
 
-###  **# Why we chose to PUBLISH \<=10.0 min  ?**
+  **# Why we chose to PUBLISH \<=10.0 min  ?**
 
 In \<=10.0 min ; We are considering the deliveries done under the 10 min itself and at exact at 10 min itself , which in precise we mean delivery is done under SLA window.
 
@@ -59,14 +62,16 @@ While \<10.0 min consider deliveries only done under 10 mins while excluding the
 | HIGH | keep informed - Dark- store Managers | manage closely - Regional operations director - City operational heads |
 | LOW | monitor - Data team | keep satisfied - Finance |
 
-# ** stakeholder tracker\[Ask/ Need/Build\]**
+# stakeholder tracker\[Ask/ Need/Build\]
 
 | **Stakeholder** | **Ask** | **Need** | **Build** |
 | --- | --- | --- | --- |
 | Regional operation director | Give me a weekly compilation of delayed orders | Identify the underperforming stores early so they can take action upon it | Weekly reports highlighting the top bottleneck patterns for the delay |
 
-# Regional operation director needs to review the weekly store-level delay compliances so that he can intervene early to keep regional delivery SLAs and margins on target.
+Regional operation director needs to review the weekly store-level delay compliances so that he can intervene early to keep regional delivery SLAs and margins on target.
+
 ## Part B : Segment and Diagnose 
+
 # B1 : By time of day, SQL -> SQL/B1_BY_time_of_day.sql , Compliance is highest during Miday at 89.9402% and lowest during Evening at 68.1102%.
 # B2 : By dark-store cluster, SQL -> SQL/B2_BY_dark_store_cluster.sql 
 # B3 : By category , pandas -> analysis.py 
@@ -93,11 +98,14 @@ While \<10.0 min consider deliveries only done under 10 mins while excluding the
 
 #**Hypothesis** : Misses must be due to the category item shortages or bucket -size.
 
-# B5 : Evidence check ->
+# B5 : Evidence check -> analysis.py
+
 ## Part C : Dashboard Specification 
+
 # C1 : Five worksheets -> dashboard_spec.md
 # C2 : Interactivity -> dashboard_spec.md
 # C3 : Layout and refresh -> dashboard_spec.md
+
 ## Part D : A1 -Assisted Analysis with verification
 # D1 : First - read prompt ->
 Task: write a python code for the first inspect audit of csv file named orders_raw (no cleaning).
@@ -117,7 +125,9 @@ Context : I am currently in google colab , here this is the sample 5 rows
 constraints :use only the listed columns; compute everything with code; list assumptions instead of guessing; say when a number cannot be computed
 
 Format : rows, columns, date range; column profile; quality issues; three headline numbers with the code used; questions for the data owner .
+
 # D2 :Audit a draft : 
+
 | Quoted claim | Correct statement / figure | Proof code | Error type |
 | :--- | :--- | :--- | :--- |
 | 20,702 orders from 2 to 29 November 2026 | 20432 | len(orders_raw)” len(orders_clean) | uncleaned |
@@ -128,5 +138,8 @@ Format : rows, columns, date range; column profile; quality issues; three headli
 | Compliance fell from 86.5% in week 1 to 81.3% in week 4, a 12-point drop | 86.5 - 81.3 is 5.2 % points , not 12 | 86.5 - 81.3 | Arithmatic error |
 | Late deliveries are caused by a shortage of riders | can’t be said , due to unavailability of information | - | information unavailable |
 | Delays are skyrocketing everywhere, so the worst cluster should be closed | SLA varies by city/cluster/day-part; target specific bottlenecks instead of blanket closure | joined_df.groupby('cluster') | overgeneralzation |
- # D3 Reuseable pipeline :
+
+ # D3 Reuseable pipeline : pipeline.py
+ 
+ 
   
