@@ -200,6 +200,7 @@ Overall SLA compliance is 81.534% , lacking back by 8.466 percentage points to m
 - **AI Usage:** Used Gemini & Chat Gpt to structure Markdown deliverables, check SQL `CASE WHEN` syntax.
 - **Manual Checks:** Verified weekly SLA values (`82.85%` to `78.36%`), overall SLA (`81.534%`), day-part dips (`66.94%–69.31%`), and `Fruits & Vegetables` (`77.47%`) directly against Tableau and local runs.
 - **Changes Made:** Corrected in between prompt in D1, D3 by giving the lacking information , E1 weekly numbers, fixed the E2 95% interval definition,  and added text-only and converting text into .md deliverables to `README.md`.
+  
 
  
   
